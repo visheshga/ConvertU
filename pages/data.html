@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Format Converter — JSON, XML, CSV — Convertly</title>
+  <meta name="description" content="Convert between JSON, XML, CSV, and YAML instantly in your browser. Free, private, no upload." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="text.html">Text</a>
+        <a href="data.html" style="color:#4f46e5">Data</a>
+        <a href="pdf.html">PDF</a>
+        <a href="document.html">Documents</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="text.html">Text Tools</a>
+      <a href="data.html">Data Converter</a>
+      <a href="pdf.html">PDF Tools</a>
+      <a href="document.html">Document Converter</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html">Home</a><span>›</span> Data Formats</p>
+      <h1>Data Format Converter</h1>
+      <p>Convert between JSON, XML, CSV, and YAML. Paste your data, pick a target format, and copy the result.</p>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-layout">
+
+        <aside class="tool-sidebar">
+          <div class="sidebar-nav">
+            <div class="sidebar-label">Conversions</div>
+            <a href="#json-xml" class="active">JSON → XML</a>
+            <a href="#xml-json">XML → JSON</a>
+            <a href="#json-csv">JSON → CSV</a>
+            <a href="#csv-json">CSV → JSON</a>
+            <a href="#json-format">JSON Formatter</a>
+            <a href="#yaml-json">YAML → JSON</a>
+            <a href="#json-yaml">JSON → YAML</a>
+            <a href="#csv-xml">CSV → XML</a>
+          </div>
+        </aside>
+
+        <div>
+
+          <!-- JSON → XML -->
+          <div class="tool-panel" id="json-xml">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">JSON → XML</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertJSONtoXML()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('jxOutput')">Copy XML</button>
+                <button class="clear-btn" onclick="clearPair('jxInput','jxOutput','jxStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">JSON input</label>
+                  <textarea class="big-textarea" id="jxInput" placeholder='{"name":"Alice","age":30}'></textarea>
+                </div>
+                <div>
+                  <label class="input-label">XML output</label>
+                  <textarea class="big-textarea output" id="jxOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="jxStatus"></div>
+            </div>
+          </div>
+
+          <!-- XML → JSON -->
+          <div class="tool-panel" id="xml-json" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">XML → JSON</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertXMLtoJSON()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('xjOutput')">Copy JSON</button>
+                <button class="clear-btn" onclick="clearPair('xjInput','xjOutput','xjStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">XML input</label>
+                  <textarea class="big-textarea" id="xjInput" placeholder="<person><name>Alice</name><age>30</age></person>"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">JSON output</label>
+                  <textarea class="big-textarea output" id="xjOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="xjStatus"></div>
+            </div>
+          </div>
+
+          <!-- JSON → CSV -->
+          <div class="tool-panel" id="json-csv" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">JSON → CSV</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertJSONtoCSV()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('jcOutput')">Copy CSV</button>
+                <button class="clear-btn" onclick="clearPair('jcInput','jcOutput','jcStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">JSON array input</label>
+                  <textarea class="big-textarea" id="jcInput" placeholder='[{"name":"Alice","age":30},{"name":"Bob","age":25}]'></textarea>
+                </div>
+                <div>
+                  <label class="input-label">CSV output</label>
+                  <textarea class="big-textarea output" id="jcOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="jcStatus"></div>
+            </div>
+          </div>
+
+          <!-- CSV → JSON -->
+          <div class="tool-panel" id="csv-json" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">CSV → JSON</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertCSVtoJSON()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('cjOutput')">Copy JSON</button>
+                <button class="clear-btn" onclick="clearPair('cjInput','cjOutput','cjStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="options-row">
+                <label>Delimiter:
+                  <select id="csvDelimiter">
+                    <option value=",">Comma (,)</option>
+                    <option value=";">Semicolon (;)</option>
+                    <option value="	">Tab</option>
+                    <option value="|">Pipe (|)</option>
+                  </select>
+                </label>
+                <label><input type="checkbox" id="csvHeader" checked> First row is header</label>
+              </div>
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">CSV input</label>
+                  <textarea class="big-textarea" id="cjInput" placeholder="name,age&#10;Alice,30&#10;Bob,25"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">JSON output</label>
+                  <textarea class="big-textarea output" id="cjOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="cjStatus"></div>
+            </div>
+          </div>
+
+          <!-- JSON Formatter -->
+          <div class="tool-panel" id="json-format" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">JSON Formatter / Validator</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="formatJSON()">Beautify</button>
+                <button class="copy-btn" onclick="minifyJSON()">Minify</button>
+                <button class="copy-btn" onclick="copyEl('jfOutput')">Copy</button>
+                <button class="clear-btn" onclick="clearPair('jfInput','jfOutput','jfStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="options-row">
+                <label>Indent:
+                  <select id="jfIndent">
+                    <option value="2" selected>2 spaces</option>
+                    <option value="4">4 spaces</option>
+                    <option value="	">Tab</option>
+                  </select>
+                </label>
+              </div>
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">JSON input</label>
+                  <textarea class="big-textarea" id="jfInput" placeholder='{"name":"Alice","items":[1,2,3]}'></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Formatted output</label>
+                  <textarea class="big-textarea output" id="jfOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="jfStatus"></div>
+            </div>
+          </div>
+
+          <!-- YAML → JSON -->
+          <div class="tool-panel" id="yaml-json" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">YAML → JSON</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertYAMLtoJSON()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('yjOutput')">Copy JSON</button>
+                <button class="clear-btn" onclick="clearPair('yjInput','yjOutput','yjStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">YAML input</label>
+                  <textarea class="big-textarea" id="yjInput" placeholder="name: Alice&#10;age: 30&#10;hobbies:&#10;  - reading&#10;  - coding"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">JSON output</label>
+                  <textarea class="big-textarea output" id="yjOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="yjStatus"></div>
+            </div>
+          </div>
+
+          <!-- JSON → YAML -->
+          <div class="tool-panel" id="json-yaml" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">JSON → YAML</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertJSONtoYAML()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('jyOutput')">Copy YAML</button>
+                <button class="clear-btn" onclick="clearPair('jyInput','jyOutput','jyStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">JSON input</label>
+                  <textarea class="big-textarea" id="jyInput" placeholder='{"name":"Alice","age":30}'></textarea>
+                </div>
+                <div>
+                  <label class="input-label">YAML output</label>
+                  <textarea class="big-textarea output" id="jyOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="jyStatus"></div>
+            </div>
+          </div>
+
+          <!-- CSV → XML -->
+          <div class="tool-panel" id="csv-xml" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">CSV → XML</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertCSVtoXML()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('cxOutput')">Copy XML</button>
+                <button class="clear-btn" onclick="clearPair('cxInput','cxOutput','cxStatus')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="options-row">
+                <label>Root element: <input type="text" id="cxRoot" value="records" style="padding:4px 8px;border:1.5px solid #e0e0dc;border-radius:6px;font-size:0.85rem;width:100px;outline:none"></label>
+                <label>Row element: <input type="text" id="cxRow" value="record" style="padding:4px 8px;border:1.5px solid #e0e0dc;border-radius:6px;font-size:0.85rem;width:100px;outline:none"></label>
+              </div>
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">CSV input</label>
+                  <textarea class="big-textarea" id="cxInput" placeholder="name,age&#10;Alice,30&#10;Bob,25"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">XML output</label>
+                  <textarea class="big-textarea output" id="cxOutput" readonly></textarea>
+                </div>
+              </div>
+              <div id="cxStatus"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+        <p>Free conversion tools for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h5>Text</h5><a href="text.html">Case Converter</a></div>
+        <div class="footer-col"><h5>Data</h5><a href="data.html">All data tools</a></div>
+        <div class="footer-col"><h5>PDF</h5><a href="pdf.html">PDF Tools</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>© 2025 Convertly.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click',()=>{const m=document.getElementById('navMobile');m.style.display=m.style.display==='block'?'none':'block';});
+
+    function setStatus(id, msg, type='info') {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = msg ? `<div class="info-box ${type}">${msg}</div>` : '';
+    }
+    function clearPair(inId, outId, statusId) {
+      document.getElementById(inId).value='';
+      document.getElementById(outId).value='';
+      setStatus(statusId, '');
+    }
+    function copyEl(id) { navigator.clipboard.writeText(document.getElementById(id).value).catch(()=>{}); }
+
+    // JSON → XML
+    function jsonToXML(obj, rootTag='root', indent=0) {
+      const pad = '  '.repeat(indent);
+      if (Array.isArray(obj)) {
+        return obj.map(item => `${pad}<item>\n${jsonToXML(item,'item',indent+1)}${pad}</item>`).join('\n');
+      }
+      if (typeof obj === 'object' && obj !== null) {
+        return Object.entries(obj).map(([k,v]) => {
+          const tag = k.replace(/[^a-zA-Z0-9_\-]/g,'_');
+          if (typeof v === 'object') return `${pad}<${tag}>\n${jsonToXML(v,tag,indent+1)}${pad}</${tag}>`;
+          return `${pad}<${tag}>${v}</${tag}>`;
+        }).join('\n') + '\n';
+      }
+      return `${pad}${obj}\n`;
+    }
+    function convertJSONtoXML() {
+      const input = document.getElementById('jxInput').value.trim();
+      try {
+        const obj = JSON.parse(input);
+        const keys = Array.isArray(obj) ? ['items'] : [Object.keys(obj)[0]||'root'];
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<root>\n${jsonToXML(obj,'',1)}</root>`;
+        document.getElementById('jxOutput').value = xml;
+        setStatus('jxStatus','Converted successfully.','success');
+      } catch(e) { setStatus('jxStatus','Invalid JSON: ' + e.message, 'error'); }
+    }
+
+    // XML → JSON
+    function xmlNodeToObj(node) {
+      if (node.nodeType === 3) return node.nodeValue.trim() || undefined;
+      const obj = {};
+      for (const child of node.childNodes) {
+        if (child.nodeType === 1) {
+          const val = xmlNodeToObj(child);
+          if (obj[child.nodeName] !== undefined) {
+            if (!Array.isArray(obj[child.nodeName])) obj[child.nodeName] = [obj[child.nodeName]];
+            obj[child.nodeName].push(val);
+          } else { obj[child.nodeName] = val; }
+        } else if (child.nodeType === 3 && child.nodeValue.trim()) {
+          return child.nodeValue.trim();
+        }
+      }
+      return obj;
+    }
+    function convertXMLtoJSON() {
+      const input = document.getElementById('xjInput').value.trim();
+      try {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(input, 'application/xml');
+        const err = doc.querySelector('parsererror');
+        if (err) throw new Error(err.textContent);
+        const root = doc.documentElement;
+        const result = {}; result[root.nodeName] = xmlNodeToObj(root);
+        document.getElementById('xjOutput').value = JSON.stringify(result, null, 2);
+        setStatus('xjStatus','Converted successfully.','success');
+      } catch(e) { setStatus('xjStatus','Invalid XML: ' + e.message, 'error'); }
+    }
+
+    // JSON → CSV
+    function convertJSONtoCSV() {
+      const input = document.getElementById('jcInput').value.trim();
+      try {
+        const arr = JSON.parse(input);
+        if (!Array.isArray(arr)) throw new Error('Input must be a JSON array');
+        const headers = [...new Set(arr.flatMap(o=>Object.keys(o)))];
+        const rows = arr.map(obj => headers.map(h => {
+          const v = obj[h] === undefined ? '' : String(obj[h]);
+          return v.includes(',') || v.includes('"') || v.includes('\n') ? `"${v.replace(/"/g,'""')}"` : v;
+        }).join(','));
+        document.getElementById('jcOutput').value = [headers.join(','), ...rows].join('\n');
+        setStatus('jcStatus','Converted successfully.','success');
+      } catch(e) { setStatus('jcStatus','Error: ' + e.message, 'error'); }
+    }
+
+    // CSV → JSON
+    function convertCSVtoJSON() {
+      const input = document.getElementById('cjInput').value.trim();
+      const delim = document.getElementById('csvDelimiter').value;
+      const hasHeader = document.getElementById('csvHeader').checked;
+      try {
+        const lines = input.split('\n').filter(l=>l.trim());
+        const parse = line => {
+          const result=[]; let cur=''; let inQ=false;
+          for (const c of line) {
+            if (c==='"') inQ=!inQ;
+            else if (c===delim && !inQ) { result.push(cur.trim()); cur=''; }
+            else cur+=c;
+          }
+          result.push(cur.trim()); return result;
+        };
+        if (hasHeader) {
+          const headers = parse(lines[0]);
+          const data = lines.slice(1).map(l => { const vals=parse(l); const obj={}; headers.forEach((h,i)=>obj[h]=vals[i]||''); return obj; });
+          document.getElementById('cjOutput').value = JSON.stringify(data, null, 2);
+        } else {
+          const data = lines.map(l=>parse(l));
+          document.getElementById('cjOutput').value = JSON.stringify(data, null, 2);
+        }
+        setStatus('cjStatus','Converted successfully.','success');
+      } catch(e) { setStatus('cjStatus','Error: ' + e.message, 'error'); }
+    }
+
+    // JSON formatter
+    function formatJSON() {
+      const input = document.getElementById('jfInput').value.trim();
+      const indent = document.getElementById('jfIndent').value;
+      try {
+        const obj = JSON.parse(input);
+        document.getElementById('jfOutput').value = JSON.stringify(obj, null, indent);
+        setStatus('jfStatus','✓ Valid JSON — formatted.','success');
+      } catch(e) { setStatus('jfStatus','Invalid JSON: ' + e.message,'error'); }
+    }
+    function minifyJSON() {
+      const input = document.getElementById('jfInput').value.trim();
+      try {
+        document.getElementById('jfOutput').value = JSON.stringify(JSON.parse(input));
+        setStatus('jfStatus','✓ Minified.','success');
+      } catch(e) { setStatus('jfStatus','Invalid JSON: ' + e.message,'error'); }
+    }
+
+    // YAML → JSON (basic parser)
+    function parseYAML(text) {
+      const lines = text.split('\n');
+      function parse(lines, indent) {
+        const result = {}; let arr = null; let i = 0;
+        while (i < lines.length) {
+          const line = lines[i];
+          if (!line.trim() || line.trim().startsWith('#')) { i++; continue; }
+          const curIndent = line.search(/\S/);
+          if (curIndent < indent) break;
+          const trimmed = line.trim();
+          if (trimmed.startsWith('- ')) {
+            if (!arr) arr = [];
+            const val = trimmed.slice(2).trim();
+            arr.push(val.includes(':') ? parse([val], 0) : (isNaN(val) ? val : Number(val)));
+          } else if (trimmed.includes(': ')) {
+            const [k, ...rest] = trimmed.split(': ');
+            const v = rest.join(': ');
+            if (v) result[k] = isNaN(v) ? (v==='true'?true:v==='false'?false:v) : Number(v);
+            else {
+              const sub = []; let j=i+1;
+              while (j<lines.length && (lines[j].search(/\S/)>curIndent||!lines[j].trim())) { sub.push(lines[j]); j++; }
+              result[k] = parse(sub.map(l=>l.slice(curIndent+2)), 0);
+              i = j-1;
+            }
+          } else if (trimmed.endsWith(':')) {
+            const k = trimmed.slice(0,-1);
+            const sub=[]; let j=i+1;
+            while(j<lines.length&&(lines[j].search(/\S/)>curIndent||!lines[j].trim())){sub.push(lines[j]);j++;}
+            result[k]=parse(sub.map(l=>l.slice(curIndent+2)),0);
+            i=j-1;
+          }
+          i++;
+        }
+        return arr || result;
+      }
+      return parse(lines, 0);
+    }
+    function convertYAMLtoJSON() {
+      const input = document.getElementById('yjInput').value.trim();
+      try {
+        const obj = parseYAML(input);
+        document.getElementById('yjOutput').value = JSON.stringify(obj, null, 2);
+        setStatus('yjStatus','Converted successfully (basic YAML parser).','success');
+      } catch(e) { setStatus('yjStatus','Error: ' + e.message, 'error'); }
+    }
+
+    // JSON → YAML
+    function toYAML(obj, indent=0) {
+      const pad = '  '.repeat(indent);
+      if (Array.isArray(obj)) return obj.map(v => `${pad}- ${typeof v==='object'?'\n'+toYAML(v,indent+1):v}`).join('\n');
+      if (typeof obj === 'object' && obj !== null) {
+        return Object.entries(obj).map(([k,v]) => {
+          if (typeof v==='object') return `${pad}${k}:\n${toYAML(v,indent+1)}`;
+          return `${pad}${k}: ${v}`;
+        }).join('\n');
+      }
+      return `${pad}${obj}`;
+    }
+    function convertJSONtoYAML() {
+      const input = document.getElementById('jyInput').value.trim();
+      try {
+        const obj = JSON.parse(input);
+        document.getElementById('jyOutput').value = toYAML(obj);
+        setStatus('jyStatus','Converted successfully.','success');
+      } catch(e) { setStatus('jyStatus','Invalid JSON: ' + e.message, 'error'); }
+    }
+
+    // CSV → XML
+    function convertCSVtoXML() {
+      const input = document.getElementById('cxInput').value.trim();
+      const root = document.getElementById('cxRoot').value || 'records';
+      const row = document.getElementById('cxRow').value || 'record';
+      try {
+        const lines = input.split('\n').filter(l=>l.trim());
+        const headers = lines[0].split(',').map(h=>h.trim());
+        const rows = lines.slice(1).map(l => {
+          const vals = l.split(',').map(v=>v.trim());
+          return `  <${row}>\n${headers.map((h,i)=>`    <${h}>${vals[i]||''}</${h}>`).join('\n')}\n  </${row}>`;
+        });
+        document.getElementById('cxOutput').value = `<?xml version="1.0" encoding="UTF-8"?>\n<${root}>\n${rows.join('\n')}\n</${root}>`;
+        setStatus('cxStatus','Converted successfully.','success');
+      } catch(e) { setStatus('cxStatus','Error: ' + e.message, 'error'); }
+    }
+
+    // Sidebar links
+    document.querySelectorAll('.sidebar-nav a').forEach(a=>{
+      a.addEventListener('click',()=>{
+        document.querySelectorAll('.sidebar-nav a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

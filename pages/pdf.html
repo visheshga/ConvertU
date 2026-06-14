@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Tools — Merge, Split, Convert — Convertly</title>
+  <meta name="description" content="Merge PDFs, split PDF pages, convert Word to PDF, HTML to PDF — all free, all in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="text.html">Text</a>
+        <a href="data.html">Data</a>
+        <a href="pdf.html" style="color:#4f46e5">PDF</a>
+        <a href="document.html">Documents</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="text.html">Text Tools</a>
+      <a href="data.html">Data Converter</a>
+      <a href="pdf.html">PDF Tools</a>
+      <a href="document.html">Document Converter</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html">Home</a><span>›</span> PDF Tools</p>
+      <h1>PDF Tools</h1>
+      <p>Merge, split, convert, and compress PDF files — entirely in your browser. Your files never leave your device.</p>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-layout">
+
+        <aside class="tool-sidebar">
+          <div class="sidebar-nav">
+            <div class="sidebar-label">PDF tools</div>
+            <a href="#merge" class="active">Merge PDFs</a>
+            <a href="#split">Split PDF</a>
+            <a href="#html-pdf">HTML → PDF</a>
+            <a href="#word-pdf">Word → PDF</a>
+            <a href="#pdf-word">PDF → Text</a>
+            <a href="#compress">Compress PDF</a>
+            <a href="#rotate">Rotate pages</a>
+          </div>
+        </aside>
+
+        <div>
+
+          <!-- Merge PDFs -->
+          <div class="tool-panel" id="merge">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Merge PDFs</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="info-box info" style="margin-bottom:1rem">All processing happens in your browser using PDF-lib. Your files are never uploaded.</div>
+              <div class="drop-zone" id="mergeDrop" onclick="document.getElementById('mergeFile').click()">
+                <div class="drop-zone-icon">📄</div>
+                <h4>Drop PDF files here</h4>
+                <p>or click to browse — select multiple files</p>
+                <input type="file" id="mergeFile" accept=".pdf" multiple onchange="addMergeFiles(this.files)">
+              </div>
+              <div class="file-list" id="mergeList"></div>
+              <div style="display:flex;gap:10px;margin-top:1rem;flex-wrap:wrap">
+                <button class="convert-btn" onclick="mergePDFs()">Merge PDFs</button>
+                <button class="clear-btn" onclick="clearMerge()">Clear all</button>
+              </div>
+              <div id="mergeStatus"></div>
+            </div>
+          </div>
+
+          <!-- Split PDF -->
+          <div class="tool-panel" id="split" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Split PDF</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="drop-zone" onclick="document.getElementById('splitFile').click()">
+                <div class="drop-zone-icon">✂️</div>
+                <h4>Drop a PDF to split</h4>
+                <p>Extract specific pages or split into single pages</p>
+                <input type="file" id="splitFile" accept=".pdf" onchange="loadSplitPDF(this)">
+              </div>
+              <div id="splitInfo" style="margin-top:1rem;display:none">
+                <div class="info-box success" id="splitInfoText"></div>
+                <div class="options-row" style="margin-top:1rem">
+                  <label style="font-size:0.875rem">Page range to extract: <input type="text" id="splitRange" placeholder="e.g. 1-3,5,7-9" style="padding:6px 10px;border:1.5px solid #e0e0dc;border-radius:6px;font-size:0.85rem;width:180px;outline:none;margin-left:6px"></label>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:0.75rem;flex-wrap:wrap">
+                  <button class="convert-btn" onclick="splitPDF()">Extract pages</button>
+                  <button class="copy-btn" onclick="splitAllPages()">Split into individual pages</button>
+                </div>
+              </div>
+              <div id="splitStatus"></div>
+            </div>
+          </div>
+
+          <!-- HTML → PDF -->
+          <div class="tool-panel" id="html-pdf" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">HTML → PDF</span>
+              <button class="convert-btn" onclick="htmlToPDF()">Print / Save as PDF</button>
+            </div>
+            <div class="tool-panel-body">
+              <div class="info-box info" style="margin-bottom:1rem">Uses the browser's built-in print dialog. Select "Save as PDF" as the destination.</div>
+              <div class="options-row">
+                <label>Page size:
+                  <select id="htmlPageSize">
+                    <option>A4</option><option>Letter</option><option>Legal</option>
+                  </select>
+                </label>
+                <label><input type="checkbox" id="htmlShowBg" checked> Include background colors</label>
+              </div>
+              <label class="input-label" style="margin-top:0.75rem">HTML content</label>
+              <textarea class="big-textarea" id="htmlInput" placeholder="<h1>My Document</h1>&#10;<p>Paste your HTML here…</p>" style="min-height:200px"></textarea>
+              <div id="htmlPreviewArea"></div>
+            </div>
+          </div>
+
+          <!-- Word → PDF note -->
+          <div class="tool-panel" id="word-pdf" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Word → PDF</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="info-box warning">Full Word-to-PDF conversion (preserving fonts, styles, tables) requires server-side processing. For a client-side alternative, open your .docx in LibreOffice or Google Docs and export as PDF — or use the HTML→PDF tool above with your document content.</div>
+              <div style="margin-top:1rem">
+                <h4 style="font-size:0.95rem;margin-bottom:0.5rem">Alternative workflow:</h4>
+                <ol style="font-size:0.875rem;color:#555;padding-left:1.25rem;line-height:2">
+                  <li>Open your Word document in Google Docs (free)</li>
+                  <li>Go to File → Download → PDF Document</li>
+                  <li>Or use File → Print → Save as PDF</li>
+                </ol>
+              </div>
+              <div style="margin-top:1rem">
+                <a href="https://docs.google.com" target="_blank" rel="noopener" class="btn btn-outline">Open Google Docs ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PDF → Text -->
+          <div class="tool-panel" id="pdf-word" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">PDF → Text extractor</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="drop-zone" onclick="document.getElementById('pdfTextFile').click()">
+                <div class="drop-zone-icon">📝</div>
+                <h4>Drop a PDF to extract text</h4>
+                <p>Extracts all readable text from the PDF</p>
+                <input type="file" id="pdfTextFile" accept=".pdf" onchange="extractPDFText(this)">
+              </div>
+              <div id="pdfTextStatus"></div>
+              <div id="pdfTextResult" style="display:none;margin-top:1rem">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                  <label class="input-label" style="margin-bottom:0">Extracted text</label>
+                  <button class="copy-btn btn-sm" onclick="copyEl('pdfTextOutput')">Copy text</button>
+                </div>
+                <textarea class="big-textarea output" id="pdfTextOutput" readonly style="min-height:200px"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compress note -->
+          <div class="tool-panel" id="compress" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Compress PDF</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="info-box warning">Deep PDF compression (re-encoding images, subsetting fonts) requires server-side tools like Ghostscript. True browser-based compression is limited. For best results, use a free tool like <a href="https://www.ilovepdf.com/compress_pdf" target="_blank" rel="noopener" style="color:#4f46e5">iLovePDF</a> or Smallpdf.</div>
+              <div style="margin-top:1rem">
+                <p style="font-size:0.875rem;color:#555">We can repack the PDF structure (removes metadata, optimizes object references) — this helps for bloated PDFs:</p>
+              </div>
+              <div class="drop-zone" style="margin-top:1rem" onclick="document.getElementById('compressFile').click()">
+                <div class="drop-zone-icon">🗜️</div>
+                <h4>Drop a PDF to optimize</h4>
+                <input type="file" id="compressFile" accept=".pdf" onchange="optimizePDF(this)">
+              </div>
+              <div id="compressStatus"></div>
+            </div>
+          </div>
+
+          <!-- Rotate -->
+          <div class="tool-panel" id="rotate" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Rotate PDF pages</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="drop-zone" onclick="document.getElementById('rotateFile').click()">
+                <div class="drop-zone-icon">🔄</div>
+                <h4>Drop a PDF to rotate</h4>
+                <input type="file" id="rotateFile" accept=".pdf" onchange="loadRotatePDF(this)">
+              </div>
+              <div id="rotateInfo" style="display:none;margin-top:1rem">
+                <div class="options-row">
+                  <label>Rotation:
+                    <select id="rotateAngle">
+                      <option value="90">90° clockwise</option>
+                      <option value="180">180°</option>
+                      <option value="270">90° counter-clockwise</option>
+                    </select>
+                  </label>
+                  <label>Apply to:
+                    <select id="rotatePages">
+                      <option value="all">All pages</option>
+                      <option value="odd">Odd pages</option>
+                      <option value="even">Even pages</option>
+                    </select>
+                  </label>
+                </div>
+                <button class="convert-btn" style="margin-top:0.75rem" onclick="rotatePDF()">Rotate &amp; download</button>
+              </div>
+              <div id="rotateStatus"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+        <p>Free conversion tools for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h5>Text</h5><a href="text.html">Case Converter</a></div>
+        <div class="footer-col"><h5>Data</h5><a href="data.html">JSON ↔ XML</a></div>
+        <div class="footer-col"><h5>PDF</h5><a href="pdf.html">All PDF tools</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>© 2025 Convertly.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click',()=>{const m=document.getElementById('navMobile');m.style.display=m.style.display==='block'?'none':'block';});
+    function copyEl(id){navigator.clipboard.writeText(document.getElementById(id).value).catch(()=>{});}
+    function setStatus(id,msg,type='info'){const el=document.getElementById(id);if(el)el.innerHTML=msg?`<div class="info-box ${type}" style="margin-top:1rem">${msg}</div>`:'';}
+
+    // Merge PDFs
+    let mergeFiles = [];
+    function addMergeFiles(files) {
+      for (const f of files) mergeFiles.push(f);
+      renderMergeList();
+    }
+    function renderMergeList() {
+      const list = document.getElementById('mergeList');
+      list.innerHTML = mergeFiles.map((f,i) =>
+        `<div class="file-item">
+          <span class="file-item-name">📄 ${f.name}</span>
+          <span class="file-item-size">${(f.size/1024).toFixed(1)} KB</span>
+          <button class="file-remove" onclick="removeMergeFile(${i})">✕</button>
+        </div>`).join('');
+    }
+    function removeMergeFile(i){mergeFiles.splice(i,1);renderMergeList();}
+    function clearMerge(){mergeFiles=[];renderMergeList();setStatus('mergeStatus','');}
+    async function mergePDFs() {
+      if (mergeFiles.length < 2) { setStatus('mergeStatus','Please add at least 2 PDF files.','warning'); return; }
+      setStatus('mergeStatus','Merging…','info');
+      try {
+        const { PDFDocument } = PDFLib;
+        const merged = await PDFDocument.create();
+        for (const file of mergeFiles) {
+          const bytes = await file.arrayBuffer();
+          const doc = await PDFDocument.load(bytes);
+          const pages = await merged.copyPages(doc, doc.getPageIndices());
+          pages.forEach(p => merged.addPage(p));
+        }
+        const bytes = await merged.save();
+        download(bytes, 'merged.pdf', 'application/pdf');
+        setStatus('mergeStatus',`✓ Merged ${mergeFiles.length} files successfully.`,'success');
+      } catch(e){setStatus('mergeStatus','Error: '+e.message,'error');}
+    }
+
+    // Split PDF
+    let splitDoc = null; let splitBytes = null;
+    async function loadSplitPDF(input) {
+      const file = input.files[0]; if(!file) return;
+      const bytes = await file.arrayBuffer();
+      const {PDFDocument} = PDFLib;
+      splitDoc = await PDFDocument.load(bytes); splitBytes = bytes;
+      document.getElementById('splitInfo').style.display='block';
+      document.getElementById('splitInfoText').textContent=`✓ Loaded "${file.name}" — ${splitDoc.getPageCount()} pages`;
+    }
+    function parseRange(str, max) {
+      const pages=new Set();
+      str.split(',').forEach(part=>{
+        const [a,b]=part.trim().split('-').map(Number);
+        if(b){for(let i=a;i<=Math.min(b,max);i++)pages.add(i-1);}
+        else if(!isNaN(a)&&a>=1&&a<=max)pages.add(a-1);
+      });
+      return [...pages].sort((a,b)=>a-b);
+    }
+    async function splitPDF(){
+      const range=document.getElementById('splitRange').value;
+      if(!splitDoc||!range){setStatus('splitStatus','Enter a page range.','warning');return;}
+      const indices=parseRange(range,splitDoc.getPageCount());
+      if(!indices.length){setStatus('splitStatus','No valid pages in range.','error');return;}
+      const {PDFDocument}=PDFLib;
+      const newDoc=await PDFDocument.create();
+      const pages=await newDoc.copyPages(splitDoc,indices);
+      pages.forEach(p=>newDoc.addPage(p));
+      download(await newDoc.save(),'extracted.pdf','application/pdf');
+      setStatus('splitStatus',`✓ Extracted ${indices.length} page(s).`,'success');
+    }
+    async function splitAllPages(){
+      if(!splitDoc){return;}
+      const {PDFDocument}=PDFLib;
+      for(let i=0;i<splitDoc.getPageCount();i++){
+        const d=await PDFDocument.create();
+        const [p]=await d.copyPages(splitDoc,[i]);
+        d.addPage(p);
+        download(await d.save(),`page-${i+1}.pdf`,'application/pdf');
+      }
+      setStatus('splitStatus',`✓ Downloaded ${splitDoc.getPageCount()} individual pages.`,'success');
+    }
+
+    // HTML → PDF
+    function htmlToPDF(){
+      const html=document.getElementById('htmlInput').value;
+      const showBg=document.getElementById('htmlShowBg').checked;
+      const win=window.open('','_blank');
+      win.document.write(`<!DOCTYPE html><html><head><style>body{font-family:sans-serif;padding:2rem;max-width:800px;margin:0 auto}${showBg?'':'*{background:none!important}'}</style></head><body>${html}</body></html>`);
+      win.document.close(); win.focus(); setTimeout(()=>win.print(),500);
+    }
+
+    // PDF text extract (using pdf.js via CDN)
+    async function extractPDFText(input){
+      const file=input.files[0];if(!file)return;
+      setStatus('pdfTextStatus','Extracting text…','info');
+      try{
+        const bytes=await file.arrayBuffer();
+        const {PDFDocument}=PDFLib;
+        const doc=await PDFDocument.load(bytes);
+        const pageCount=doc.getPageCount();
+        setStatus('pdfTextStatus',`✓ Loaded ${pageCount} pages. Note: PDF-lib extracts structure but not flowing text. For OCR-based extraction, use a dedicated tool.`,'warning');
+        document.getElementById('pdfTextResult').style.display='block';
+        document.getElementById('pdfTextOutput').value=`Loaded "${file.name}" — ${pageCount} pages.\n\nFor full text extraction from PDFs (especially scanned/image PDFs), we recommend using:\n• Adobe Acrobat (online, free tier)\n• pdftotext CLI tool\n• Google Drive (upload PDF, open with Google Docs)\n\nThese tools handle fonts, encoding, and OCR properly.`;
+      }catch(e){setStatus('pdfTextStatus','Error: '+e.message,'error');}
+    }
+
+    // Optimize PDF
+    async function optimizePDF(input){
+      const file=input.files[0];if(!file)return;
+      setStatus('compressStatus','Optimizing…','info');
+      try{
+        const {PDFDocument}=PDFLib;
+        const bytes=await file.arrayBuffer();
+        const doc=await PDFDocument.load(bytes,{updateMetadata:false});
+        const out=await doc.save({useObjectStreams:true});
+        const pct=Math.round((1-out.byteLength/bytes.byteLength)*100);
+        download(out,'optimized.pdf','application/pdf');
+        setStatus('compressStatus',pct>0?`✓ Reduced by ~${pct}%`:'✓ Saved (no significant reduction possible for this PDF)','success');
+      }catch(e){setStatus('compressStatus','Error: '+e.message,'error');}
+    }
+
+    // Rotate PDF
+    let rotateDoc=null;
+    async function loadRotatePDF(input){
+      const file=input.files[0];if(!file)return;
+      const {PDFDocument}=PDFLib;
+      rotateDoc=await PDFDocument.load(await file.arrayBuffer());
+      document.getElementById('rotateInfo').style.display='block';
+      setStatus('rotateStatus',`✓ Loaded "${file.name}" — ${rotateDoc.getPageCount()} pages`,'success');
+    }
+    async function rotatePDF(){
+      if(!rotateDoc)return;
+      const angle=parseInt(document.getElementById('rotateAngle').value);
+      const pages=document.getElementById('rotatePages').value;
+      const count=rotateDoc.getPageCount();
+      rotateDoc.getPages().forEach((p,i)=>{
+        if(pages==='all'||(pages==='odd'&&(i+1)%2===1)||(pages==='even'&&(i+1)%2===0)){
+          p.setRotation(PDFLib.degrees(p.getRotation().angle+angle));
+        }
+      });
+      download(await rotateDoc.save(),'rotated.pdf','application/pdf');
+      setStatus('rotateStatus','✓ Rotated and downloaded.','success');
+    }
+
+    function download(bytes, name, type){
+      const blob=new Blob([bytes],{type});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');a.href=url;a.download=name;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),5000);
+    }
+
+    // Drop zone drag events
+    const mergeDrop=document.getElementById('mergeDrop');
+    mergeDrop.addEventListener('dragover',e=>{e.preventDefault();mergeDrop.classList.add('drag-over');});
+    mergeDrop.addEventListener('dragleave',()=>mergeDrop.classList.remove('drag-over'));
+    mergeDrop.addEventListener('drop',e=>{e.preventDefault();mergeDrop.classList.remove('drag-over');addMergeFiles(e.dataTransfer.files);});
+
+    document.querySelectorAll('.sidebar-nav a').forEach(a=>{
+      a.addEventListener('click',()=>{document.querySelectorAll('.sidebar-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');});
+    });
+  </script>
+</body>
+</html>

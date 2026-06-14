@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Converter — Convertly</title>
+  <meta name="description" content="Convert text to uppercase, lowercase, title case, camelCase, snake_case, kebab-case, and more — instantly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="text.html" style="color:#4f46e5">Text</a>
+        <a href="data.html">Data</a>
+        <a href="pdf.html">PDF</a>
+        <a href="document.html">Documents</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="text.html">Text Tools</a>
+      <a href="data.html">Data Converter</a>
+      <a href="pdf.html">PDF Tools</a>
+      <a href="document.html">Document Converter</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html">Home</a><span>›</span> Text &amp; Case</p>
+      <h1>Text Case Converter</h1>
+      <p>Paste your text and instantly convert to any case style. Click a result card to copy it.</p>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-layout">
+
+        <!-- Sidebar -->
+        <aside class="tool-sidebar">
+          <div class="sidebar-nav">
+            <div class="sidebar-label">Case types</div>
+            <a href="#upper" class="active">UPPER CASE</a>
+            <a href="#lower">lower case</a>
+            <a href="#sentence">Sentence case</a>
+            <a href="#title">Title Case</a>
+            <a href="#camel">camelCase</a>
+            <a href="#pascal">PascalCase</a>
+            <a href="#snake">snake_case</a>
+            <a href="#kebab">kebab-case</a>
+            <a href="#constant">CONSTANT_CASE</a>
+            <a href="#dot">dot.case</a>
+            <a href="#alternate">aLtErNaTe</a>
+            <a href="#inverse">iNVERSE</a>
+            <div class="sidebar-label" style="margin-top:8px">Other tools</div>
+            <a href="#word-count">Word counter</a>
+            <a href="#reverse">Reverse text</a>
+            <a href="#remove-spaces">Remove extra spaces</a>
+          </div>
+        </aside>
+
+        <!-- Main panel -->
+        <div>
+          <div class="tool-panel">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Case Converter</span>
+              <div style="display:flex;gap:8px">
+                <button class="copy-btn" onclick="pasteInput()">Paste</button>
+                <button class="clear-btn" onclick="clearInput()">Clear</button>
+                <button class="copy-btn" onclick="copyAll()">Copy all</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <label class="input-label">Your text</label>
+              <textarea class="big-textarea" id="textInput" placeholder="Type or paste your text here…" oninput="convertAll()" style="min-height:140px"></textarea>
+              <div class="stats-bar" id="statsBar">
+                <div class="stat">Characters: <strong id="charCount">0</strong></div>
+                <div class="stat">Words: <strong id="wordCount">0</strong></div>
+                <div class="stat">Lines: <strong id="lineCount">0</strong></div>
+                <div class="stat">Sentences: <strong id="sentCount">0</strong></div>
+              </div>
+
+              <div style="margin-top:1.5rem">
+                <label class="input-label">Results — click any card to copy</label>
+                <div class="case-results" id="caseResults"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Word counter panel -->
+          <div class="tool-panel" id="word-count" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Word &amp; Character Counter</span>
+            </div>
+            <div class="tool-panel-body">
+              <textarea class="big-textarea" id="wcInput" placeholder="Paste text to count…" oninput="countWords()" style="min-height:120px"></textarea>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:1rem">
+                <div style="background:#f7f7f5;border-radius:10px;padding:14px;text-align:center">
+                  <div style="font-size:1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:700" id="wc-chars">0</div>
+                  <div style="font-size:0.75rem;color:#888;margin-top:2px">Characters</div>
+                </div>
+                <div style="background:#f7f7f5;border-radius:10px;padding:14px;text-align:center">
+                  <div style="font-size:1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:700" id="wc-words">0</div>
+                  <div style="font-size:0.75rem;color:#888;margin-top:2px">Words</div>
+                </div>
+                <div style="background:#f7f7f5;border-radius:10px;padding:14px;text-align:center">
+                  <div style="font-size:1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:700" id="wc-sentences">0</div>
+                  <div style="font-size:0.75rem;color:#888;margin-top:2px">Sentences</div>
+                </div>
+                <div style="background:#f7f7f5;border-radius:10px;padding:14px;text-align:center">
+                  <div style="font-size:1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:700" id="wc-paragraphs">0</div>
+                  <div style="font-size:0.75rem;color:#888;margin-top:2px">Paragraphs</div>
+                </div>
+                <div style="background:#f7f7f5;border-radius:10px;padding:14px;text-align:center">
+                  <div style="font-size:1.75rem;font-family:'Space Grotesk',sans-serif;font-weight:700" id="wc-read">0</div>
+                  <div style="font-size:0.75rem;color:#888;margin-top:2px">Min read</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reverse text panel -->
+          <div class="tool-panel" id="reverse" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Reverse Text</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">Input</label>
+                  <textarea class="big-textarea" id="revInput" placeholder="Enter text…" oninput="reverseText()" style="min-height:120px"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Reversed</label>
+                  <textarea class="big-textarea output" id="revOutput" readonly style="min-height:120px"></textarea>
+                </div>
+              </div>
+              <div class="options-row" style="margin-top:0.75rem">
+                <label><input type="radio" name="revMode" value="chars" checked onchange="reverseText()"> Reverse characters</label>
+                <label><input type="radio" name="revMode" value="words" onchange="reverseText()"> Reverse words</label>
+                <label><input type="radio" name="revMode" value="lines" onchange="reverseText()"> Reverse lines</label>
+                <button class="copy-btn btn-sm" onclick="copyEl('revOutput')">Copy result</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Remove spaces panel -->
+          <div class="tool-panel" id="remove-spaces" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Clean Up Text</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">Input</label>
+                  <textarea class="big-textarea" id="cleanInput" placeholder="Paste messy text…" oninput="cleanText()" style="min-height:120px"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Cleaned</label>
+                  <textarea class="big-textarea output" id="cleanOutput" readonly style="min-height:120px"></textarea>
+                </div>
+              </div>
+              <div class="options-row" style="margin-top:0.75rem">
+                <label><input type="checkbox" id="chkSpaces" checked onchange="cleanText()"> Remove extra spaces</label>
+                <label><input type="checkbox" id="chkLines" onchange="cleanText()"> Remove blank lines</label>
+                <label><input type="checkbox" id="chkTabs" onchange="cleanText()"> Remove tabs</label>
+                <label><input type="checkbox" id="chkTrim" checked onchange="cleanText()"> Trim each line</label>
+                <button class="copy-btn btn-sm" onclick="copyEl('cleanOutput')">Copy result</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+        <p>Free conversion tools for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Text</h5>
+          <a href="text.html">Case Converter</a>
+          <a href="text.html#word-count">Word Counter</a>
+          <a href="text.html#reverse">Reverse Text</a>
+        </div>
+        <div class="footer-col">
+          <h5>Data</h5>
+          <a href="data.html">JSON ↔ XML</a>
+          <a href="data.html#csv-json">CSV ↔ JSON</a>
+          <a href="data.html#json-format">JSON Formatter</a>
+        </div>
+        <div class="footer-col">
+          <h5>PDF &amp; Docs</h5>
+          <a href="pdf.html">PDF Tools</a>
+          <a href="document.html">Documents</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>© 2025 Convertly. No cookies, no tracking.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav toggle
+    document.getElementById('navToggle').addEventListener('click', () => {
+      const m = document.getElementById('navMobile');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Case definitions
+    const cases = [
+      { id:'upper', label:'UPPER CASE', fn: t => t.toUpperCase() },
+      { id:'lower', label:'lower case', fn: t => t.toLowerCase() },
+      { id:'sentence', label:'Sentence case', fn: t => t.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()) },
+      { id:'title', label:'Title Case', fn: t => t.replace(/\w\S*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase()) },
+      { id:'camel', label:'camelCase', fn: t => t.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_,c)=>c.toUpperCase()) },
+      { id:'pascal', label:'PascalCase', fn: t => t.replace(/[^a-zA-Z0-9]+(.)/g,(_,c)=>c.toUpperCase()).replace(/^(.)/,c=>c.toUpperCase()) },
+      { id:'snake', label:'snake_case', fn: t => t.trim().toLowerCase().replace(/[\s\-]+/g,'_').replace(/[^a-z0-9_]/g,'') },
+      { id:'kebab', label:'kebab-case', fn: t => t.trim().toLowerCase().replace(/[\s_]+/g,'-').replace(/[^a-z0-9\-]/g,'') },
+      { id:'constant', label:'CONSTANT_CASE', fn: t => t.trim().toUpperCase().replace(/[\s\-]+/g,'_').replace(/[^A-Z0-9_]/g,'') },
+      { id:'dot', label:'dot.case', fn: t => t.trim().toLowerCase().replace(/[\s_\-]+/g,'.').replace(/[^a-z0-9.]/g,'') },
+      { id:'alternate', label:'aLtErNaTiNg', fn: t => t.split('').map((c,i)=>i%2===0?c.toLowerCase():c.toUpperCase()).join('') },
+      { id:'inverse', label:'iNVERSE cASE', fn: t => t.split('').map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('') },
+    ];
+
+    // Build result cards
+    const resultsEl = document.getElementById('caseResults');
+    cases.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'case-result-card';
+      card.id = 'card-' + c.id;
+      card.innerHTML = `<div class="case-result-label">${c.label}</div><div class="case-result-value" id="val-${c.id}">—</div><div class="case-result-copied" id="copied-${c.id}">✓ Copied</div>`;
+      card.onclick = () => {
+        const val = document.getElementById('val-' + c.id).textContent;
+        if (val === '—') return;
+        navigator.clipboard.writeText(val).catch(()=>{});
+        const badge = document.getElementById('copied-' + c.id);
+        badge.style.display = 'block';
+        setTimeout(() => badge.style.display = 'none', 1500);
+      };
+      resultsEl.appendChild(card);
+    });
+
+    function convertAll() {
+      const raw = document.getElementById('textInput').value;
+      document.getElementById('charCount').textContent = raw.length;
+      document.getElementById('wordCount').textContent = raw.trim() ? raw.trim().split(/\s+/).length : 0;
+      document.getElementById('lineCount').textContent = raw ? raw.split('\n').length : 0;
+      document.getElementById('sentCount').textContent = raw.trim() ? (raw.match(/[^.!?]+[.!?]+/g)||[]).length : 0;
+      cases.forEach(c => {
+        const el = document.getElementById('val-' + c.id);
+        el.textContent = raw.trim() ? c.fn(raw) : '—';
+      });
+    }
+
+    function clearInput() { document.getElementById('textInput').value = ''; convertAll(); }
+    async function pasteInput() { try { document.getElementById('textInput').value = await navigator.clipboard.readText(); convertAll(); } catch(e){} }
+    function copyEl(id) { navigator.clipboard.writeText(document.getElementById(id).value).catch(()=>{}); }
+
+    function copyAll() {
+      const raw = document.getElementById('textInput').value.trim();
+      if (!raw) return;
+      navigator.clipboard.writeText(cases.map(c=>`${c.label}: ${c.fn(raw)}`).join('\n')).catch(()=>{});
+    }
+
+    // Word counter
+    function countWords() {
+      const t = document.getElementById('wcInput').value;
+      document.getElementById('wc-chars').textContent = t.length;
+      document.getElementById('wc-words').textContent = t.trim() ? t.trim().split(/\s+/).length : 0;
+      document.getElementById('wc-sentences').textContent = t.trim() ? (t.match(/[^.!?]+[.!?]+/g)||[]).length : 0;
+      document.getElementById('wc-paragraphs').textContent = t.trim() ? t.split(/\n\s*\n/).filter(p=>p.trim()).length : 0;
+      const wc = t.trim() ? t.trim().split(/\s+/).length : 0;
+      document.getElementById('wc-read').textContent = Math.max(1, Math.ceil(wc / 200));
+    }
+
+    // Reverse text
+    function reverseText() {
+      const t = document.getElementById('revInput').value;
+      const mode = document.querySelector('input[name="revMode"]:checked').value;
+      let result = '';
+      if (mode === 'chars') result = t.split('').reverse().join('');
+      else if (mode === 'words') result = t.split(/\s+/).reverse().join(' ');
+      else result = t.split('\n').reverse().join('\n');
+      document.getElementById('revOutput').value = result;
+    }
+
+    // Clean text
+    function cleanText() {
+      let t = document.getElementById('cleanInput').value;
+      if (document.getElementById('chkTabs').checked) t = t.replace(/\t/g, ' ');
+      if (document.getElementById('chkTrim').checked) t = t.split('\n').map(l=>l.trim()).join('\n');
+      if (document.getElementById('chkSpaces').checked) t = t.replace(/ {2,}/g, ' ');
+      if (document.getElementById('chkLines').checked) t = t.replace(/\n{2,}/g, '\n');
+      document.getElementById('cleanOutput').value = t;
+    }
+
+    // Sidebar active link
+    document.querySelectorAll('.sidebar-nav a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-nav a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

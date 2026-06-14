@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convertly — Free Online Converter Tools</title>
+  <meta name="description" content="Free online text, document, and file converter. Convert case, JSON, XML, CSV, PDF, Word, and more — instantly in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="pages/text.html">Text</a>
+        <a href="pages/data.html">Data</a>
+        <a href="pages/pdf.html">PDF</a>
+        <a href="pages/document.html">Documents</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="pages/text.html">Text Tools</a>
+      <a href="pages/data.html">Data Converter</a>
+      <a href="pages/pdf.html">PDF Tools</a>
+      <a href="pages/document.html">Document Converter</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">100% Free · No signup · Works in browser</div>
+      <h1 class="hero-title">Convert <em>anything</em>,<br>instantly.</h1>
+      <p class="hero-sub">Text case, JSON, XML, CSV, PDF, Word docs — all your conversion tools in one place. Nothing uploaded to a server.</p>
+      <div class="hero-cta">
+        <a href="pages/text.html" class="btn btn-primary">Start converting</a>
+        <a href="#tools" class="btn btn-ghost">Browse tools ↓</a>
+      </div>
+    </div>
+    <div class="hero-demo">
+      <div class="container">
+        <div class="demo-bar">
+          <span class="demo-label">Quick convert</span>
+          <textarea id="heroInput" class="demo-input" placeholder="Type or paste text here…" rows="2"></textarea>
+          <div class="demo-chips" id="demoChips"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOL GRID -->
+  <section class="tools" id="tools">
+    <div class="container">
+      <h2 class="section-title">All tools</h2>
+      <p class="section-sub">Pick a category or jump straight to a tool.</p>
+
+      <div class="category-block">
+        <div class="category-header">
+          <span class="category-icon">Aa</span>
+          <div>
+            <h3 class="category-name">Text &amp; Case</h3>
+            <p class="category-desc">Transform text into any capitalization or format style.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <a href="pages/text.html#upper" class="tool-card">
+            <div class="tool-name">UPPER CASE</div>
+            <div class="tool-desc">Convert all letters to uppercase</div>
+          </a>
+          <a href="pages/text.html#lower" class="tool-card">
+            <div class="tool-name">lower case</div>
+            <div class="tool-desc">Convert all letters to lowercase</div>
+          </a>
+          <a href="pages/text.html#title" class="tool-card">
+            <div class="tool-name">Title Case</div>
+            <div class="tool-desc">Capitalize the first letter of each word</div>
+          </a>
+          <a href="pages/text.html#sentence" class="tool-card">
+            <div class="tool-name">Sentence case</div>
+            <div class="tool-desc">Capitalize only the first letter</div>
+          </a>
+          <a href="pages/text.html#camel" class="tool-card">
+            <div class="tool-name">camelCase</div>
+            <div class="tool-desc">For JavaScript variables and functions</div>
+          </a>
+          <a href="pages/text.html#snake" class="tool-card">
+            <div class="tool-name">snake_case</div>
+            <div class="tool-desc">Underscore-separated lowercase</div>
+          </a>
+          <a href="pages/text.html#kebab" class="tool-card">
+            <div class="tool-name">kebab-case</div>
+            <div class="tool-desc">Hyphen-separated lowercase</div>
+          </a>
+          <a href="pages/text.html#pascal" class="tool-card">
+            <div class="tool-name">PascalCase</div>
+            <div class="tool-desc">For class and component names</div>
+          </a>
+        </div>
+        <a href="pages/text.html" class="see-all">See all text tools →</a>
+      </div>
+
+      <div class="category-block">
+        <div class="category-header">
+          <span class="category-icon">{ }</span>
+          <div>
+            <h3 class="category-name">Data Formats</h3>
+            <p class="category-desc">Convert between JSON, XML, CSV, YAML, and more.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <a href="pages/data.html#json-xml" class="tool-card">
+            <div class="tool-name">JSON → XML</div>
+            <div class="tool-desc">Convert JSON objects to XML markup</div>
+          </a>
+          <a href="pages/data.html#xml-json" class="tool-card">
+            <div class="tool-name">XML → JSON</div>
+            <div class="tool-desc">Parse XML and output clean JSON</div>
+          </a>
+          <a href="pages/data.html#json-csv" class="tool-card">
+            <div class="tool-name">JSON → CSV</div>
+            <div class="tool-desc">Flatten JSON arrays to spreadsheet rows</div>
+          </a>
+          <a href="pages/data.html#csv-json" class="tool-card">
+            <div class="tool-name">CSV → JSON</div>
+            <div class="tool-desc">Turn CSV rows into JSON objects</div>
+          </a>
+          <a href="pages/data.html#json-format" class="tool-card">
+            <div class="tool-name">JSON Formatter</div>
+            <div class="tool-desc">Beautify or minify JSON</div>
+          </a>
+          <a href="pages/data.html#yaml-json" class="tool-card">
+            <div class="tool-name">YAML → JSON</div>
+            <div class="tool-desc">Convert YAML config to JSON</div>
+          </a>
+        </div>
+        <a href="pages/data.html" class="see-all">See all data tools →</a>
+      </div>
+
+      <div class="category-block">
+        <div class="category-header">
+          <span class="category-icon">PDF</span>
+          <div>
+            <h3 class="category-name">PDF Tools</h3>
+            <p class="category-desc">Merge, split, and convert PDF files.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <a href="pages/pdf.html#merge" class="tool-card">
+            <div class="tool-name">Merge PDFs</div>
+            <div class="tool-desc">Combine multiple PDFs into one</div>
+          </a>
+          <a href="pages/pdf.html#split" class="tool-card">
+            <div class="tool-name">Split PDF</div>
+            <div class="tool-desc">Extract pages from a PDF</div>
+          </a>
+          <a href="pages/pdf.html#word-pdf" class="tool-card">
+            <div class="tool-name">Word → PDF</div>
+            <div class="tool-desc">Convert .docx files to PDF</div>
+          </a>
+          <a href="pages/pdf.html#html-pdf" class="tool-card">
+            <div class="tool-name">HTML → PDF</div>
+            <div class="tool-desc">Convert a webpage or HTML snippet to PDF</div>
+          </a>
+          <a href="pages/pdf.html#compress" class="tool-card">
+            <div class="tool-name">Compress PDF</div>
+            <div class="tool-desc">Reduce PDF file size</div>
+          </a>
+          <a href="pages/pdf.html#pdf-word" class="tool-card">
+            <div class="tool-name">PDF → Word</div>
+            <div class="tool-desc">Extract PDF text into a Word doc</div>
+          </a>
+        </div>
+        <a href="pages/pdf.html" class="see-all">See all PDF tools →</a>
+      </div>
+
+      <div class="category-block">
+        <div class="category-header">
+          <span class="category-icon">Doc</span>
+          <div>
+            <h3 class="category-name">Documents</h3>
+            <p class="category-desc">Convert between Word, HTML, Markdown, and plain text.</p>
+          </div>
+        </div>
+        <div class="tool-grid">
+          <a href="pages/document.html#html-md" class="tool-card">
+            <div class="tool-name">HTML → Markdown</div>
+            <div class="tool-desc">Convert HTML tags to Markdown syntax</div>
+          </a>
+          <a href="pages/document.html#md-html" class="tool-card">
+            <div class="tool-name">Markdown → HTML</div>
+            <div class="tool-desc">Render Markdown into HTML markup</div>
+          </a>
+          <a href="pages/document.html#html-text" class="tool-card">
+            <div class="tool-name">HTML → Plain Text</div>
+            <div class="tool-desc">Strip all HTML tags from content</div>
+          </a>
+          <a href="pages/document.html#csv-html" class="tool-card">
+            <div class="tool-name">CSV → HTML Table</div>
+            <div class="tool-desc">Turn CSV data into an HTML table</div>
+          </a>
+        </div>
+        <a href="pages/document.html" class="see-all">See all document tools →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why">
+    <div class="container why-inner">
+      <h2 class="section-title">Why Convertly?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <h4>Private by design</h4>
+          <p>All conversions happen in your browser. Your files and text never leave your device.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⚡</div>
+          <h4>Instant results</h4>
+          <p>No uploads, no waiting. Results appear as you type or drop a file.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🆓</div>
+          <h4>Always free</h4>
+          <p>No account needed, no limits, no watermarks. Just convert and go.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📱</div>
+          <h4>Works everywhere</h4>
+          <p>Optimized for desktop, tablet, and mobile — any browser, any device.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+        <p>Free conversion tools for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Text</h5>
+          <a href="pages/text.html">Case Converter</a>
+          <a href="pages/text.html#camel">camelCase</a>
+          <a href="pages/text.html#snake">snake_case</a>
+        </div>
+        <div class="footer-col">
+          <h5>Data</h5>
+          <a href="pages/data.html">JSON ↔ XML</a>
+          <a href="pages/data.html#csv-json">CSV ↔ JSON</a>
+          <a href="pages/data.html#json-format">JSON Formatter</a>
+        </div>
+        <div class="footer-col">
+          <h5>PDF &amp; Docs</h5>
+          <a href="pages/pdf.html">PDF Tools</a>
+          <a href="pages/pdf.html#merge">Merge PDF</a>
+          <a href="pages/document.html">Documents</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p>© 2025 Convertly. Built with care. No cookies, no tracking.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

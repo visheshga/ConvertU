@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Converter — HTML, Markdown, Text — Convertly</title>
+  <meta name="description" content="Convert between HTML, Markdown, plain text, and CSV. Free, instant, browser-based." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+      <nav class="nav-links">
+        <a href="text.html">Text</a>
+        <a href="data.html">Data</a>
+        <a href="pdf.html">PDF</a>
+        <a href="document.html" style="color:#4f46e5">Documents</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle">&#9776;</button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="text.html">Text Tools</a>
+      <a href="data.html">Data Converter</a>
+      <a href="pdf.html">PDF Tools</a>
+      <a href="document.html">Document Converter</a>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="../index.html">Home</a><span>›</span> Documents</p>
+      <h1>Document Converter</h1>
+      <p>Convert between HTML, Markdown, plain text, and CSV table formats — instantly in your browser.</p>
+    </div>
+  </section>
+
+  <section class="tool-page">
+    <div class="container">
+      <div class="tool-layout">
+
+        <aside class="tool-sidebar">
+          <div class="sidebar-nav">
+            <div class="sidebar-label">Conversions</div>
+            <a href="#md-html" class="active">Markdown → HTML</a>
+            <a href="#html-md">HTML → Markdown</a>
+            <a href="#html-text">HTML → Plain Text</a>
+            <a href="#csv-html">CSV → HTML Table</a>
+            <a href="#html-preview">HTML Preview</a>
+            <a href="#url-encode">URL Encode/Decode</a>
+            <a href="#base64">Base64 Encode/Decode</a>
+          </div>
+        </aside>
+
+        <div>
+
+          <!-- Markdown → HTML -->
+          <div class="tool-panel" id="md-html">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Markdown → HTML</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertMDtoHTML()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('mhOutput')">Copy HTML</button>
+                <button class="clear-btn" onclick="clearPair('mhInput','mhOutput')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">Markdown input</label>
+                  <textarea class="big-textarea" id="mhInput" placeholder="# Heading&#10;&#10;**Bold** text and *italic* text.&#10;&#10;- Item one&#10;- Item two&#10;&#10;[Link](https://example.com)" oninput="convertMDtoHTML()"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">HTML output</label>
+                  <textarea class="big-textarea output" id="mhOutput" readonly></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HTML → Markdown -->
+          <div class="tool-panel" id="html-md" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">HTML → Markdown</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertHTMLtoMD()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('hmOutput')">Copy Markdown</button>
+                <button class="clear-btn" onclick="clearPair('hmInput','hmOutput')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">HTML input</label>
+                  <textarea class="big-textarea" id="hmInput" placeholder="<h1>Title</h1>&#10;<p><strong>Bold</strong> and <em>italic</em></p>&#10;<ul><li>Item one</li><li>Item two</li></ul>"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Markdown output</label>
+                  <textarea class="big-textarea output" id="hmOutput" readonly></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HTML → Plain Text -->
+          <div class="tool-panel" id="html-text" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">HTML → Plain Text</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertHTMLtoText()">Strip HTML</button>
+                <button class="copy-btn" onclick="copyEl('htOutput')">Copy text</button>
+                <button class="clear-btn" onclick="clearPair('htInput','htOutput')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">HTML input</label>
+                  <textarea class="big-textarea" id="htInput" placeholder="<p>Hello <strong>world</strong>! <a href='#'>Click here</a>.</p>"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Plain text output</label>
+                  <textarea class="big-textarea output" id="htOutput" readonly></textarea>
+                </div>
+              </div>
+              <div class="options-row" style="margin-top:0.75rem">
+                <label><input type="checkbox" id="htLinks" checked> Keep link URLs</label>
+                <label><input type="checkbox" id="htBreaks" checked> Preserve line breaks</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSV → HTML Table -->
+          <div class="tool-panel" id="csv-html" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">CSV → HTML Table</span>
+              <div style="display:flex;gap:8px">
+                <button class="convert-btn" onclick="convertCSVtoHTMLTable()">Convert</button>
+                <button class="copy-btn" onclick="copyEl('chOutput')">Copy HTML</button>
+                <button class="clear-btn" onclick="clearPair('chInput','chOutput')">Clear</button>
+              </div>
+            </div>
+            <div class="tool-panel-body">
+              <div class="options-row">
+                <label><input type="checkbox" id="chHeader" checked> First row is header</label>
+                <label><input type="checkbox" id="chBorder" checked> Include border styles</label>
+                <label><input type="checkbox" id="chStripe" checked> Striped rows</label>
+              </div>
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">CSV input</label>
+                  <textarea class="big-textarea" id="chInput" placeholder="Name,Age,City&#10;Alice,30,London&#10;Bob,25,Paris&#10;Carol,28,Berlin"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">HTML table output</label>
+                  <textarea class="big-textarea output" id="chOutput" readonly></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- HTML Preview -->
+          <div class="tool-panel" id="html-preview" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">HTML Preview</span>
+              <button class="convert-btn" onclick="renderPreview()">Render</button>
+            </div>
+            <div class="tool-panel-body">
+              <label class="input-label">HTML to preview</label>
+              <textarea class="big-textarea" id="previewInput" placeholder="<h2>Hello!</h2>&#10;<p>Type HTML and click Render to preview it.</p>" style="min-height:120px"></textarea>
+              <div style="margin-top:1rem;border:1.5px solid #e0e0dc;border-radius:10px;overflow:hidden">
+                <div style="padding:8px 12px;background:#f7f7f5;border-bottom:1px solid #e8e8e4;font-size:0.75rem;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:0.05em">Preview</div>
+                <iframe id="previewFrame" style="width:100%;min-height:200px;border:none;padding:1rem;box-sizing:border-box" sandbox="allow-same-origin"></iframe>
+              </div>
+            </div>
+          </div>
+
+          <!-- URL Encode/Decode -->
+          <div class="tool-panel" id="url-encode" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">URL Encode / Decode</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">Input</label>
+                  <textarea class="big-textarea" id="urlInput" placeholder="https://example.com/search?q=hello world&lang=en" oninput="urlEncode()" style="min-height:120px"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Encoded output</label>
+                  <textarea class="big-textarea output" id="urlOutput" readonly style="min-height:120px"></textarea>
+                </div>
+              </div>
+              <div class="options-row" style="margin-top:0.75rem">
+                <label><input type="radio" name="urlMode" value="encode" checked onchange="urlEncode()"> Encode</label>
+                <label><input type="radio" name="urlMode" value="decode" onchange="urlEncode()"> Decode</label>
+                <button class="copy-btn btn-sm" onclick="copyEl('urlOutput')">Copy result</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base64 -->
+          <div class="tool-panel" id="base64" style="margin-top:1.5rem">
+            <div class="tool-panel-header">
+              <span class="tool-panel-title">Base64 Encode / Decode</span>
+            </div>
+            <div class="tool-panel-body">
+              <div class="converter-grid">
+                <div>
+                  <label class="input-label">Input</label>
+                  <textarea class="big-textarea" id="b64Input" placeholder="Text to encode or Base64 to decode" oninput="base64Convert()" style="min-height:120px"></textarea>
+                </div>
+                <div>
+                  <label class="input-label">Output</label>
+                  <textarea class="big-textarea output" id="b64Output" readonly style="min-height:120px"></textarea>
+                </div>
+              </div>
+              <div class="options-row" style="margin-top:0.75rem">
+                <label><input type="radio" name="b64Mode" value="encode" checked onchange="base64Convert()"> Encode to Base64</label>
+                <label><input type="radio" name="b64Mode" value="decode" onchange="base64Convert()"> Decode from Base64</label>
+                <button class="copy-btn btn-sm" onclick="copyEl('b64Output')">Copy result</button>
+              </div>
+              <div id="b64Status"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo">Convertly<span class="logo-dot">.</span></a>
+        <p>Free conversion tools for everyone.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h5>Text</h5><a href="text.html">Case Converter</a></div>
+        <div class="footer-col"><h5>Data</h5><a href="data.html">JSON ↔ XML</a></div>
+        <div class="footer-col"><h5>Documents</h5><a href="document.html">All doc tools</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom container"><p>© 2025 Convertly.</p></div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click',()=>{const m=document.getElementById('navMobile');m.style.display=m.style.display==='block'?'none':'block';});
+    function copyEl(id){navigator.clipboard.writeText(document.getElementById(id).value).catch(()=>{});}
+    function clearPair(a,b){document.getElementById(a).value='';document.getElementById(b).value='';}
+    function setStatus(id,msg,type='info'){const el=document.getElementById(id);if(el)el.innerHTML=msg?`<div class="info-box ${type}" style="margin-top:.75rem">${msg}</div>`:'';}
+
+    // Markdown → HTML (basic parser)
+    function convertMDtoHTML(){
+      let md=document.getElementById('mhInput').value;
+      let html=md
+        .replace(/^######\s(.+)/gm,'<h6>$1</h6>')
+        .replace(/^#####\s(.+)/gm,'<h5>$1</h5>')
+        .replace(/^####\s(.+)/gm,'<h4>$1</h4>')
+        .replace(/^###\s(.+)/gm,'<h3>$1</h3>')
+        .replace(/^##\s(.+)/gm,'<h2>$1</h2>')
+        .replace(/^#\s(.+)/gm,'<h1>$1</h1>')
+        .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+        .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g,'<em>$1</em>')
+        .replace(/~~(.+?)~~/g,'<del>$1</del>')
+        .replace(/`(.+?)`/g,'<code>$1</code>')
+        .replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2">$1</a>')
+        .replace(/^---+$/gm,'<hr>')
+        .replace(/^> (.+)/gm,'<blockquote>$1</blockquote>')
+        .replace(/^- (.+)/gm,'<li>$1</li>')
+        .replace(/^(\d+)\. (.+)/gm,'<li>$2</li>')
+        .replace(/\n\n/g,'</p><p>')
+        .replace(/^(?!<[h|l|b|p|u|o])/gm,'');
+      if(!html.startsWith('<')) html='<p>'+html+'</p>';
+      document.getElementById('mhOutput').value=html;
+    }
+
+    // HTML → Markdown
+    function convertHTMLtoMD(){
+      let html=document.getElementById('hmInput').value;
+      let md=html
+        .replace(/<h1[^>]*>(.*?)<\/h1>/gi,'# $1\n')
+        .replace(/<h2[^>]*>(.*?)<\/h2>/gi,'## $1\n')
+        .replace(/<h3[^>]*>(.*?)<\/h3>/gi,'### $1\n')
+        .replace(/<h4[^>]*>(.*?)<\/h4>/gi,'#### $1\n')
+        .replace(/<h5[^>]*>(.*?)<\/h5>/gi,'##### $1\n')
+        .replace(/<h6[^>]*>(.*?)<\/h6>/gi,'###### $1\n')
+        .replace(/<strong[^>]*>(.*?)<\/strong>/gi,'**$1**')
+        .replace(/<b[^>]*>(.*?)<\/b>/gi,'**$1**')
+        .replace(/<em[^>]*>(.*?)<\/em>/gi,'*$1*')
+        .replace(/<i[^>]*>(.*?)<\/i>/gi,'*$1*')
+        .replace(/<del[^>]*>(.*?)<\/del>/gi,'~~$1~~')
+        .replace(/<code[^>]*>(.*?)<\/code>/gi,'`$1`')
+        .replace(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi,'[$2]($1)')
+        .replace(/<li[^>]*>(.*?)<\/li>/gi,'- $1\n')
+        .replace(/<br\s*\/?>/gi,'\n')
+        .replace(/<p[^>]*>/gi,'\n')
+        .replace(/<\/p>/gi,'\n')
+        .replace(/<hr\s*\/?>/gi,'---\n')
+        .replace(/<blockquote[^>]*>(.*?)<\/blockquote>/gi,'> $1\n')
+        .replace(/<[^>]+>/g,'')
+        .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'")
+        .replace(/\n{3,}/g,'\n\n').trim();
+      document.getElementById('hmOutput').value=md;
+    }
+
+    // HTML → Plain text
+    function convertHTMLtoText(){
+      let html=document.getElementById('htInput').value;
+      const keepLinks=document.getElementById('htLinks').checked;
+      const keepBreaks=document.getElementById('htBreaks').checked;
+      if(keepLinks) html=html.replace(/<a[^>]*href="([^"]*)"[^>]*>(.*?)<\/a>/gi,'$2 ($1)');
+      if(keepBreaks) html=html.replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<\/div>/gi,'\n');
+      const div=document.createElement('div');div.innerHTML=html;
+      document.getElementById('htOutput').value=div.textContent||div.innerText||'';
+    }
+
+    // CSV → HTML Table
+    function convertCSVtoHTMLTable(){
+      const csv=document.getElementById('chInput').value.trim();
+      const hasHeader=document.getElementById('chHeader').checked;
+      const border=document.getElementById('chBorder').checked;
+      const stripe=document.getElementById('chStripe').checked;
+      if(!csv){return;}
+      const lines=csv.split('\n');
+      const style=border?`style="border-collapse:collapse;width:100%"`:'' ;
+      const tdStyle=border?`style="border:1px solid #ddd;padding:8px;text-align:left"`:'' ;
+      const thStyle=border?`style="border:1px solid #ddd;padding:8px;text-align:left;background:#f2f2f2"`:'' ;
+      let html=`<table ${style}>\n`;
+      lines.forEach((line,i)=>{
+        const cells=line.split(',').map(c=>c.trim());
+        if(i===0&&hasHeader){
+          html+=`  <thead>\n    <tr>\n${cells.map(c=>`      <th ${thStyle}>${c}</th>`).join('\n')}\n    </tr>\n  </thead>\n  <tbody>\n`;
+        } else {
+          const rowStyle=stripe&&i%2===0?'style="background:#f9f9f9"':'';
+          html+=`    <tr ${rowStyle}>\n${cells.map(c=>`      <td ${tdStyle}>${c}</td>`).join('\n')}\n    </tr>\n`;
+        }
+      });
+      if(hasHeader) html+='  </tbody>\n';
+      html+='</table>';
+      document.getElementById('chOutput').value=html;
+    }
+
+    // HTML Preview
+    function renderPreview(){
+      const html=document.getElementById('previewInput').value;
+      const frame=document.getElementById('previewFrame');
+      const doc=frame.contentDocument||frame.contentWindow.document;
+      doc.open();doc.write(`<style>body{font-family:sans-serif;padding:1rem;font-size:15px;line-height:1.6}</style>${html}`);doc.close();
+      frame.style.height=Math.max(200,doc.body.scrollHeight+40)+'px';
+    }
+
+    // URL encode/decode
+    function urlEncode(){
+      const input=document.getElementById('urlInput').value;
+      const mode=document.querySelector('input[name="urlMode"]:checked').value;
+      try{document.getElementById('urlOutput').value=mode==='encode'?encodeURIComponent(input):decodeURIComponent(input);}
+      catch(e){document.getElementById('urlOutput').value='Error: '+e.message;}
+    }
+
+    // Base64
+    function base64Convert(){
+      const input=document.getElementById('b64Input').value;
+      const mode=document.querySelector('input[name="b64Mode"]:checked').value;
+      try{
+        if(mode==='encode'){document.getElementById('b64Output').value=btoa(unescape(encodeURIComponent(input)));setStatus('b64Status','');}
+        else{document.getElementById('b64Output').value=decodeURIComponent(escape(atob(input)));setStatus('b64Status','');}
+      }catch(e){document.getElementById('b64Output').value='';setStatus('b64Status','Error: '+e.message,'error');}
+    }
+
+    document.querySelectorAll('.sidebar-nav a').forEach(a=>{
+      a.addEventListener('click',()=>{document.querySelectorAll('.sidebar-nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');});
+    });
+
+    // Auto-convert on load for demo
+    document.getElementById('mhInput').dispatchEvent(new Event('input'));
+  </script>
+</body>
+</html>
